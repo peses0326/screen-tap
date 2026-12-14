@@ -1,91 +1,77 @@
 <p align="center"><img src="site/assets/icon.png" width="112" height="112" alt="ScreenTap icon"></p>
 <h1 align="center">ScreenTap</h1>
-<p align="center">창은 한눈에. 전환은 한 번에.<br>See your windows. Keep your flow.</p>
+<p align="center">See your windows. Keep your flow.</p>
 <p align="center">Native macOS · Swift + AppKit · MIT License</p>
-<p align="center"><b>한국어</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></p>
 <p align="center"><a href="https://buymeacoffee.com/parkes"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a></p>
 
 ![ScreenTap window switcher](site/assets/switcher-demo.png)
 
-> 앱과 동일한 렌더러로 만든 화면이며, 창 내용은 공개용 데모입니다. 개인 화면이나 메시지는 포함하지 않습니다.
+> Rendered with the app's own renderer. The window contents are a public demo and contain no personal screens or messages.
 
-ScreenTap은 개별 창 미리보기와 최근 사용 순서를 제공하는 macOS 창 전환기입니다. 외부 런타임 패키지 없이 Apple 프레임워크로 실행됩니다. 검색과 전체 크기 미리보기 대신 작은 썸네일과 창 전환에 집중합니다.
+ScreenTap is a macOS window switcher with per-window previews and most-recently-used ordering. It runs on Apple frameworks only, with no external runtime packages. It focuses on small thumbnails and fast switching rather than search or full-size previews.
 
-[다운로드](https://github.com/peses0326/sreen-tap_for_mac/releases/latest) · [랜딩페이지 소스](site/index.html) · [라이선스](LICENSE) · [출처](NOTICE.md)
+[Download](https://github.com/peses0326/sreen-tap_for_mac/releases/latest) · [Landing page source](site/index.html) · [License](LICENSE) · [Notice](NOTICE.md)
 
-## 설치와 실행
+## Install and run
 
-1. Releases에서 `ScreenTap-macOS-arm64.zip`을 내려받아 압축을 풉니다.
-2. `ScreenTap.app`을 응용 프로그램 폴더로 옮긴 다음 실행합니다. 메뉴 막대에 ScreenTap 아이콘이 나타납니다.
-3. 시스템 설정 → 개인정보 보호 및 보안 → **손쉬운 사용**에서 ScreenTap을 허용합니다.
-4. **화면 및 시스템 오디오 녹음**에서도 허용합니다. 실제 오디오는 캡처하지 않습니다.
-5. 권한 안내의 상태는 설정 중 자동으로 갱신됩니다. 이미 허용했는데도 대기 중이면 안내창의 **앱 재시작**을 사용합니다. macOS가 새 프로세스에서 권한을 반영해야 할 수 있습니다.
-6. ⌥Tab을 사용하는 다른 창 전환 앱이 있다면 종료하거나, 메뉴 → 설정에서 ScreenTap 단축키를 다른 조합으로 바꿉니다.
-7. 필요한 경우 앱을 다시 실행하거나 메뉴의 ‘권한 설정 / 다시 연결’을 사용합니다.
+1. Download `ScreenTap-macOS-arm64.zip` from Releases and unzip it.
+2. Move `ScreenTap.app` to Applications and open it. The ScreenTap icon appears in the menu bar.
+3. Allow ScreenTap in System Settings → Privacy & Security → **Accessibility**.
+4. Allow it in **Screen & System Audio Recording** too. No audio is captured.
+5. The setup window updates its status automatically. If it still says *Awaiting permission* after you allowed it, use **Restart app**: macOS may need a new process to apply the change.
+6. If another switcher uses ⌥Tab, quit it or change ScreenTap's shortcut in the menu → Settings.
 
-Apple Silicon, macOS 14 이상이 필요합니다. 실제 실행 검증 환경은 macOS 26.6입니다. 릴리스는 고정된 자체 서명 인증서로 서명하며 Developer ID 서명·공증은 포함하지 않았습니다.
+Requires Apple Silicon and macOS 14 or later (tested on macOS 26.6). Releases are signed with a fixed self-signed certificate (`ScreenTap Self-Signed`), so Accessibility and Screen Recording stay allowed across updates. The app is not notarized: if macOS warns about an unidentified developer on first launch, right-click the app in Finder and choose **Open**. Coming from an older ad-hoc signed build, remove the old ScreenTap entries with `−` in System Settings once and allow the new app again.
 
-기존 버전 사용자는 기존 앱을 먼저 종료한 뒤 `ScreenTap.app`을 실행합니다. 앱 식별자는 `local.espark.screentap`입니다. 릴리스는 고정된 자체 서명 인증서(`ScreenTap Self-Signed`)로 서명하므로 이후 업데이트에서도 손쉬운 사용·화면 기록 권한이 유지됩니다. 이전 임시 서명 버전에서 처음 넘어올 때만 시스템 설정에서 ScreenTap 항목을 `−`로 지운 뒤 다시 허용해 주세요. 공증(notarization)은 하지 않으므로 첫 실행 때 "확인되지 않은 개발자" 경고가 나오면 Finder에서 우클릭 → 열기를 선택합니다.
+The app's language follows the system by default. Choose **Language → English / 한국어** in the menu to switch.
 
-## 조작
+## Controls
 
-| 조작 | 동작 |
+| Input | Action |
 |---|---|
-| ⌥Tab (변경 가능) | 전환기 열기 (한 번만 누르면 열린 상태 유지, 직전 창이 선택됨) |
-| 방향키 / Tab / ⇧Tab | 선택 이동, 페이지 자동 이동 |
-| Return / Space / 창 클릭 | 선택한 창 활성화 |
-| 1–9, 0 | 현재 페이지의 n번째 창으로 바로 전환 (0 = 10번째) |
-| Esc / ⌥Tab 다시 누르기 / 바깥·여백 클릭 / 우클릭 | 창 전환 없이 닫기 |
-| ⌘W | 선택 창 닫기 (전환기는 열린 채로 유지돼 연속으로 닫을 수 있음) |
-| ⌘Q | 선택 창의 앱 종료 (전환기 유지, Finder 제외) |
-| ⌘M | 선택 창 최소화 |
-| 우측 상단 `✕ 종료` | ScreenTap 완전히 종료 (입력이 꼬였을 때의 킬 스위치) |
-| 메뉴 → 창 전환기 열기 | 메뉴에서 전환기 열기 |
-| 메뉴 → 설정 → 전환기 단축키 | 단축키 변경 (⌃ ⌥ ⌘ 중 하나 이상 포함, ⇧를 더하면 역방향) · 기본값 복원 ⌘Tab을 고르면 ScreenTap 실행 중에는 macOS 기본 앱 전환기를 대신하고, 종료하면 원래대로 돌아옵니다. |
-| 메뉴 → 언어 | 시스템 언어 / 한국어 / 영어 |
-| 메뉴 → 업데이트 확인 | GitHub 릴리스에서 새 버전 확인 |
-| 메뉴 → ☕ 후원하기 | Buy Me a Coffee 열기 |
+| ⌥Tab (configurable) | Open the switcher. One press keeps it open with the previous window selected |
+| Arrows / Tab / ⇧Tab | Move the selection; pages turn automatically |
+| Return / Space / click a window | Switch to the selected window |
+| 1–9, 0 | Jump to the n-th window on the current page (0 = tenth) |
+| Esc / shortcut again / click outside or on a margin / right-click | Close without switching |
+| ⌘W | Close the selected window (the switcher stays open so you can close several) |
+| ⌘Q | Quit the selected window's app (switcher stays open; Finder excluded) |
+| ⌘M | Minimize the selected window |
+| `✕ Quit` (top right) | Quit ScreenTap entirely (a kill switch if input ever gets stuck) |
+| Menu → Settings → Switcher shortcut | Change the shortcut (must include ⌃, ⌥ or ⌘; add ⇧ to go backwards) or restore the default. Choosing ⌘Tab replaces the macOS app switcher while ScreenTap runs and restores it when ScreenTap quits |
+| Menu → Open window switcher | Open the switcher from the menu |
+| Menu → Language | System / Korean / English |
+| Menu → Check for Updates | Look for a new release on GitHub |
+| Menu → ☕ Support ScreenTap | Open Buy Me a Coffee |
 
-선택 중인 창은 미리보기가 1.5배로 확대되어 표시됩니다. 전환기 안쪽 여백이나 바깥 화면을 클릭하면 취소합니다. 이 클릭은 뒤쪽 앱에 전달되지 않습니다. Option을 놓아도 전환기는 닫히지 않으므로 천천히 골라도 됩니다.
+The selected window's preview is drawn 1.5× larger. Clicking a margin inside the switcher or anywhere outside cancels, and that click is not passed to the app behind it. Releasing ⌥ does not close the switcher, so you can take your time.
 
-같은 앱의 여러 창을 각각 나열합니다. 최근 사용 순서는 앱 실행 이후 관찰한 포커스 이벤트로 정하며, 관찰하지 못한 창은 현재 화면의 겹침 순서를 우선 사용합니다. AX가 제공하는 숨김·최소화·다른 Space의 창도 포함합니다. 이미지를 얻지 못한 창은 아이콘으로 표시합니다.
+Each window of the same app is listed separately. Recency comes from focus events observed since ScreenTap launched; windows not yet observed keep their current on-screen stacking order. Hidden, minimized and other-Space windows reported by Accessibility are included. Windows without an image are shown with their app icon.
 
-## 업데이트
+## Updates
 
-ScreenTap은 실행 후 한 번, 이후 12시간마다 GitHub Releases의 최신 버전을 확인합니다(`api.github.com`에 앱 버전만 담아 요청, 다른 정보는 보내지 않음). 메뉴의 **자동으로 업데이트 확인**을 끄면 확인하지 않습니다.
+ScreenTap checks GitHub Releases once after launch and then every 12 hours. The request goes to `api.github.com` and carries only the app version. Turn off **Check for Updates Automatically** in the menu to stop it.
 
-- 새 버전이 있으면 메뉴 막대 아이콘에 **빨간 점**이 표시됩니다.
-- 아이콘을 누르면 새 버전 안내와 **업데이트하기…** 버튼이 나타납니다.
-- 업데이트하기를 누르면 ZIP을 내려받아 `SHA256SUMS` 체크섬, 코드 서명, 번들 식별자를 확인한 뒤 같은 위치의 앱을 교체하고 다시 실행합니다. 복사에 실패하면 기존 앱으로 되돌립니다.
-- **업데이트 시 다시 권한 설정이 필요할 수 있습니다.** 권한이 유지되도록 같은 경로에 같은 인증서로 서명된 앱만 설치하고, 격리(quarantine) 표시를 남기지 않습니다. 새 앱의 서명이 현재 앱과 다르면 설치 전에 경고합니다. 그래도 ‘허용 대기’로 보이면 시스템 설정에서 ScreenTap을 `−`로 지운 뒤 다시 허용해 주세요.
+- When a newer version exists, a **red dot** appears on the menu bar icon.
+- Click the icon to see the new version and an **Update now…** button.
+- Updating downloads the ZIP, verifies the `SHA256SUMS` checksum, code signature and bundle identifier, replaces the app at the same location and relaunches it. If the copy fails, the previous app is put back.
+- **You may need to set up permissions again after updating.** To keep them, ScreenTap only installs builds signed with the same certificate, installs them at the same path and never adds a quarantine flag. If a new build is signed differently, you are warned before installing. If permissions still show *Awaiting permission*, remove ScreenTap with `−` in System Settings and allow it again.
 
-## 메모리 설계
+## Memory design
 
-- 전환기가 열릴 때 현재 페이지의 창(최대 12개)만 순차 캡처합니다.
-- 최대 480×300픽셀로 요청하고, OS가 더 큰 이미지를 반환해도 작은 비트맵으로 축소합니다.
-- 이미지 캐시 상한은 **12MiB**입니다. 전환기를 닫으면 격자·아이콘·패널 참조는 해제하고, 다음 열기에서 바로 보이도록 썸네일 캐시는 상한 안에서 유지합니다. 다시 열면 캐시 이미지를 먼저 그리고 뒤에서 최신 이미지로 갱신하며, 닫힌 창의 썸네일은 제거합니다.
-- 빠른 페이지 이동과 재실행에서도 OS 캡처 요청을 동시에 하나만 유지합니다.
-- 대기 중 주기적 캡처·타이머를 사용하지 않고, 접근성·앱 활성화 이벤트를 구독합니다.
-- OS 메모리 압력 경고에서도 캐시를 비웁니다.
+- Only the current page of windows (up to 12) is captured, one at a time, while the switcher is open.
+- Captures are requested at up to 480×300 pixels and downscaled if macOS returns a larger image.
+- The image cache is capped at **12 MiB**. Closing the switcher releases the grid, icons and panel, and keeps thumbnails within the cap so the next open is instant. Reopening draws cached images first and refreshes them in the background; closed windows' thumbnails are dropped.
+- Only one OS capture request is in flight, even with rapid paging or reopening.
+- No periodic capture or idle timers: ScreenTap listens to Accessibility and app-activation events.
+- The cache is also cleared on OS memory-pressure warnings.
 
-캐시 상한은 앱 전체 메모리 상한이 아닙니다. AppKit·ScreenCaptureKit·WindowServer·GPU 내부 할당은 별도입니다. 진행 중 OS 요청은 해당 콜백이 돌아올 때 해제됩니다.
+The cache cap is not a limit for the whole app: AppKit, ScreenCaptureKit, WindowServer and GPU allocations are separate.
 
-### 확인한 측정값
+## Build and check
 
-macOS 26.6(25G72), **ScreenTap 0.1.1**에서 사용자가 확인한 실제 진단입니다.
-
-| 측정 항목 | 결과 |
-|---|---:|
-| 마지막 캡처 시점 프로세스 메모리 | 134.8MiB |
-| 전환기 종료 후 프로세스 메모리 | 43.1MiB |
-| 종료 후 썸네일 캐시 | 0바이트 |
-| 페이지 요청 / 매칭 / 캡처 성공 / 실패 | 12 / 12 / 12 / 0 |
-
-전체 실행 시간의 피크나 ScreenTap 0.2.0의 새로운 성능 측정은 아닙니다. 장시간 반복 사용은 아직 측정하지 않았습니다. 0.1.1의 실제 썸네일 표시와 여백 클릭 취소는 사용자 확인을 받았습니다. 0.2.0은 자동 검사 18개, 릴리스 빌드, 패키지 서명 검증으로 확인하며 GUI 실행 확인과 구분합니다.
-
-## 빌드와 검사
-
-macOS 26 SDK가 있는 Command Line Tools 또는 Xcode가 필요합니다. 패키지의 최소 실행 버전은 macOS 14입니다.
+Requires Command Line Tools or Xcode with the macOS 26 SDK. The package's minimum deployment target is macOS 14.
 
 ```sh
 ./scripts/test.sh
@@ -93,69 +79,43 @@ macOS 26 SDK가 있는 Command Line Tools 또는 Xcode가 필요합니다. 패�
 open dist/ScreenTap.app
 ```
 
-전체 Xcode가 없는 환경도 검사할 수 있도록 독립 실행형 `CoreChecks`를 사용합니다. 앱과 마케팅 이미지가 공유하는 렌더러의 픽셀 출력과 macOS의 ICNS 디코딩도 검사합니다.
+`CoreChecks` is a standalone executable so checks run without a full Xcode install. It also verifies the pixel output of the renderer shared by the app and the marketing images, and macOS decoding of the ICNS icon.
 
 ```sh
-# 아이콘과 공개용 데모 이미지를 다시 생성
+# Regenerate the icon and public demo image
 ./scripts/build-assets.sh
 
-# ZIP 배포 파일과 SHA256 체크섬 생성
+# Build the ZIP and SHA256 checksums
 ./scripts/package.sh
 
-# 선택: 디스크 이미지 생성이 가능한 macOS 환경에서 DMG도 생성
+# Optional: also build a DMG where disk images can be created
 ./scripts/package.sh --dmg
 ```
 
-기본 서명은 개인 사용용 ad-hoc 서명입니다. 본인의 안정적인 서명 인증서가 있으면 `SIGN_IDENTITY` 환경 변수로 지정할 수 있습니다.
+Local builds are ad-hoc signed by default, so macOS asks for permissions again after each rebuild. Set `SIGN_IDENTITY` to a stable signing certificate to avoid that.
 
-## GitHub 배포
+## GitHub workflows
 
-이 저장소는 다음 흐름을 포함합니다.
+- `check.yml`: core checks, app build, static landing-page check.
+- `pages.yml`: deploys `site/` to GitHub Pages.
+- `release.yml`: run manually to test, sign with the stable certificate, package and create a GitHub Release.
 
-- `check.yml`: 핵심 검사, 앱 빌드, 랜딩페이지 정적 검증.
-- `pages.yml`: `site/`를 GitHub Pages에 배포.
-- `release.yml`: 수동 실행 시 검증·패키징 후 GitHub Release 생성.
+## Scope
 
-공개 업로드 도우미는 로그인 계정을 확인하고 공개 저장소를 생성하거나 기존 공개 저장소를 재사용합니다. 다른 저장소를 덮어쓰거나 강제 푸시하지 않습니다. 설치 ZIP·체크섬을 릴리스에 올리고 Pages 배포를 요청합니다.
+An independent implementation written with Apple frameworks; it contains no third-party code or images. Design notes are in [docs/architecture.md](docs/architecture.md).
 
-```sh
-# 본인의 터미널에서 GitHub 인증이 필요한 경우
- gh auth login --hostname github.com --git-protocol https --web
+Activating windows on other Spaces, in full screen or minimized may need more testing depending on the app and macOS version. Per-app exclusion rules, tab grouping and launch at login are not included.
 
-# 커밋된 소스와 패키지를 peses0326/sreen-tap_for_mac에 공개
-./scripts/publish-github.sh
-```
+To match Accessibility windows with capture windows, ScreenTap optionally uses the private `_AXUIElementGetWindow` function, isolated in `WindowService.swift`; it falls back to `AXWindowNumber` and skips the window if both fail. Choosing ⌘Tab as the shortcut uses the private `CGSSetSymbolicHotKeyEnabled` call to turn the system app switcher off while ScreenTap runs. ScreenTap is not built for the Mac App Store.
 
-## 범위와 출처
+## Support
 
-Apple 프레임워크로 직접 작성한 독립 구현이며 외부 코드·이미지를 포함하지 않습니다. 설계와 근거는 [docs/architecture.md](docs/architecture.md)에 기록했습니다.
-
-다른 Space·전체 화면·최소화 창의 정확한 활성화는 앱과 macOS 버전에 따라 추가 검증이 필요합니다. 앱별 제외 규칙, 탭 그룹화, 로그인 시 실행은 포함하지 않았습니다.
-
-AX 창과 캡처 창의 정확한 연결을 위해 `_AXUIElementGetWindow` 비공개 함수를 선택적으로 사용하며 `WindowService.swift`에 격리했습니다. 실패 시 `AXWindowNumber`를 시도하고, 둘 다 실패하면 해당 창을 제외합니다. Mac App Store 배포를 목표로 한 구현은 아닙니다.
-
-## 후원
-
-ScreenTap이 도움이 되셨다면 커피 한 잔으로 응원해 주세요. 앱 메뉴의 **☕ 후원하기**에서도 열 수 있습니다.
+If ScreenTap helps you, you can buy me a coffee. It is also in the app menu under **☕ Support ScreenTap**.
 
 [☕ Buy Me a Coffee](https://buymeacoffee.com/parkes)
 
-## 저작권과 라이선스
+## Copyright and license
 
 Copyright © 2026 **peses0326**. [MIT License](LICENSE).
 
-오픈소스 공개는 저작권 양도가 아닙니다. 다른 사람에게 라이선스 조건에 따른 사용·수정·배포 권한을 제공합니다. [NOTICE.md](NOTICE.md) 참조.
-
-## 권한 요청 흐름 (0.2.2)
-
-- 앱 확인 시트의 **허용**은 파란 기본 버튼이며 **거부**는 요청을 보내지 않습니다.
-- 첫 허용 시 실제 macOS 권한 요청을 보냅니다. 화면 기록은 ScreenCaptureKit의 캡처 가능 콘텐츠 조회, 접근성은 AX 권한 요청을 사용합니다.
-- 설정 중에는 창 목록 메타데이터만 조회하며 스크린샷·오디오·연속 스트림은 캡처하지 않습니다.
-- 네이티브 요청 뒤에 앱이 설정 URL까지 자동으로 열지 않습니다. OS 팝업에서 직접 진행하거나, 앱의 후속 **설정 열기** 버튼을 사용합니다. 이 버튼은 네이티브 요청을 반복하지 않습니다.
-- **앱 위치 보기**는 현재 실행 중인 앱을 Finder에서 선택합니다. 설정 목록에 앱이 보이지 않을 때 + 버튼으로 해당 앱을 추가할 수 있습니다.
-- 실제 승인은 macOS가 관리합니다. 앱의 안내 시트만으로 권한이 부여되지는 않으며, macOS 자체 팝업의 문구나 버튼을 앱이 바꿀 수는 없습니다.
-- 권한 안내가 보이는 동안만 0.5초 간격으로 상태를 확인합니다. 안내를 닫으면 타이머를 멈춥니다. 설정 앱에서 돌아왔을 때도 상태를 확인합니다.
-- 접근성 승인 시 창 추적과 단축키를 연결합니다. 실행 중 권한 회수 시 해제하고, 다시 허용되면 재연결합니다.
-- 이미 허용했는데 반영되지 않으면 **앱 재시작**으로 새 프로세스를 실행합니다.
-
-0.2.1에서는 중복 설정창을 줄이는 과정에서 실제 OS 요청을 제거한 문제가 있었습니다. 0.2.2는 실제 요청과 사용자가 선택하는 설정 열기를 분리해 이를 수정합니다.
+Open-sourcing does not transfer copyright; it grants others the right to use, modify and distribute the code under the license terms. See [NOTICE.md](NOTICE.md).
