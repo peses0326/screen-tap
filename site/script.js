@@ -9,8 +9,8 @@
     document.querySelectorAll('[data-ko][data-en]').forEach(node => { node.innerHTML = node.dataset[language]; });
     button.textContent = language === 'ko' ? 'EN' : '한국어';
     button.setAttribute('aria-label', language === 'ko' ? 'Switch language to English' : '한국어로 전환');
-    document.title = language === 'ko' ? 'ScreenTap — 창은 한눈에. 전환은 한 번에.' : 'ScreenTap — See your windows. Keep your flow.';
-    metadata.content = language === 'ko' ? '창 미리보기와 최근 사용 순서로 더 가볍게 전환하세요. 오픈소스 macOS 창 전환기.' : 'A native, open-source macOS window switcher. Small thumbnails, familiar shortcuts, and memory returned when you are done.';
+    document.title = language === 'ko' ? 'ScreenTap — 맥 창 전환기 · Mac용 Alt+Tab 창 미리보기' : 'ScreenTap — Alt-Tab window switcher for Mac with previews';
+    metadata.content = language === 'ko' ? '맥북에서도 Windows의 Alt+Tab처럼. 창마다 미리보기를 보여주는 무료 오픈소스 macOS 창 전환기.' : 'Like Alt+Tab on Windows, for your Mac: a free, open-source macOS window switcher with per-window previews.';
   }
   button.addEventListener('click', () => {
     language = language === 'ko' ? 'en' : 'ko';

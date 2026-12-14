@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 jobs:
   release:
     runs-on: macos-26
@@ -33,3 +34,7 @@ jobs:
         run: |
           version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Resources/Info.plist)
           gh release create "v$version" dist/ScreenTap-macOS-arm64.zip "dist/ScreenTap-$version-arm64.dmg" dist/SHA256SUMS --target "$GITHUB_SHA" --title "ScreenTap $version" --notes-file "docs/release-$version.md"
+      - name: Redeploy landing page with the new download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

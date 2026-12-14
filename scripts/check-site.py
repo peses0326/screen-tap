@@ -12,6 +12,7 @@ class Check(HTMLParser):
         self.fragments = []
         self.images = 0
         self.translations = 0
+        self.downloads = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if 'id' in a:
@@ -27,7 +28,11 @@ class Check(HTMLParser):
             if reference.startswith('#'):
                 if reference != '#': self.fragments.append(reference[1:])
             elif reference and not urlsplit(reference).scheme and not reference.startswith('//'):
-                target = root / urlsplit(reference).path
+                path = urlsplit(reference).path
+                if path.startswith('download/'):
+                    self.downloads.append(path)  # fetched from the latest release by pages.yml
+                    continue
+                target = root / path
                 assert target.is_file(), f'Missing local asset: {reference}'
 
 page = (root / 'index.html').read_text()
@@ -36,5 +41,8 @@ assert all(fragment in check.ids for fragment in check.fragments), 'Broken secti
 assert {'language', 'try-tab', 'demo-status', 'main'} <= check.ids
 assert check.images >= 3 and check.translations > 30
 assert 'peses0326' in page and 'MIT License' in page
+assert check.downloads and set(check.downloads) == {'download/ScreenTap-macOS-arm64.zip'}, 'Download links must use the Pages-hosted ZIP'
+assert 'buymeacoffee.com/parkes' in page, 'Support link missing'
+assert (root / 'robots.txt').is_file() and (root / 'sitemap.xml').is_file()
 assert '/Users/' not in page and 'localhost' not in page
 print(f'PASS landing page: {check.images} images, {check.translations} bilingual strings, local assets and section links')
